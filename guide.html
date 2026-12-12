@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계산 기준 — 퇴직·이직 건보료·국민연금 비교 계산소</title>
+<meta name="description" content="2026년 건강보험료율 7.19%, 재산 부과점수당 211.5원, 재산 기본공제 1억원, 재산등급표 60등급, 임의계속가입 36개월, 국민연금 보험료율 9.5%와 추납 119개월까지 — 계산에 쓴 기준과 근거를 그대로 적었습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ydnhayla.github.io/retire-insurance-lab/guide.html">
+<meta name="theme-color" content="#a83f2c">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">퇴직</span><span>퇴직·이직 건보료·국민연금 비교 계산소</span></a>
+    <nav class="nav" aria-label="주요 메뉴"><a href="index.html#calc">계산기</a><a href="guide.html" aria-current="page">계산 기준</a><a href="index.html#faq">자주 묻는 질문</a><a href="about.html">소개</a></nav>
+  </div>
+</header>
+
+<main class="wrap section" style="max-width:900px">
+  <p class="eyebrow"><span class="diamond" aria-hidden="true"></span>METHOD &amp; SOURCES</p>
+  <h1 style="margin:0 0 10px;font-size:clamp(26px,4.6vw,36px);letter-spacing:-.03em">계산 기준과 근거</h1>
+  <p class="lead">2026년 12월 기준입니다. 모든 숫자는 아래 공식 자료에서 가져왔고, 계산식은 화면의 결과 카드에서 그대로 확인할 수 있습니다. 요율·고시는 해마다 바뀌므로 다음 해에는 이 페이지를 다시 확인하세요.</p>
+
+  <section class="card" style="margin-top:22px">
+    <h2>1. 건강보험료율과 부과 요소</h2>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>항목</th><th>2026년 기준</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><th>건강보험료율</th><td class="num">7.19%</td><td>국민건강보험법 시행령 제44조(1만분의 719)</td></tr>
+          <tr><th>장기요양보험료율</th><td class="num">0.9448%</td><td>노인장기요양보험법 제9조</td></tr>
+          <tr><th>장기요양 / 건강보험 비율</th><td class="num">13.14%</td><td>0.9448 ÷ 7.19 (소수점 다섯째 자리 반올림)</td></tr>
+          <tr><th>재산 부과점수당 금액</th><td class="num">211.5원</td><td>시행령 제44조 제2항</td></tr>
+          <tr><th>재산 기본공제</th><td class="num">1억원</td><td>시행령 [별표 4], 2024.2. 시행</td></tr>
+          <tr><th>자동차 보험료</th><td class="num">폐지</td><td>2024.2.부터 부과하지 않음</td></tr>
+          <tr><th>지역가입자 월 상한 / 하한</th><td class="num">4,591,740원 / 20,160원</td><td>월별 보험료액 상한·하한 고시(제2025-222호)</td></tr>
+          <tr><th>직장가입자 보수월액보험료 상한</th><td class="num">9,183,480원</td><td>같은 고시</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fineprint">직장가입자는 보수월액보험료를 사업주와 절반씩 부담합니다. 화면의 ‘재직 중 본인부담’은 7.19%의 50%와 장기요양 50%를 더한 금액입니다.</p>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>2. 지역가입자 계산식</h2>
+    <p><b>건강보험료 = 소득분 + 재산분</b></p>
+    <ul class="steps">
+      <li><b>소득분</b> — 소득월액(연 소득 ÷ 12)이 28만원을 넘으면 소득월액 × 7.19%, 28만원 이하면 최저보험료 20,160원. 사업·이자·배당·기타소득은 100%, 근로·연금소득은 50%만 반영합니다.</li>
+      <li><b>재산분</b> — (재산세 과세표준 + 전월세 평가액 − 1억원)을 60등급 점수표에 넣고 점수 × 211.5원. 전월세 평가액은 (보증금 + 월세 × 40) × 30%입니다.</li>
+      <li><b>상·하한</b> — 합계가 20,160원보다 적으면 20,160원, 4,591,740원보다 많으면 4,591,740원.</li>
+      <li><b>장기요양보험료</b> — 건강보험료 × 13.14%.</li>
+    </ul>
+    <p class="fineprint">재산 공제에는 시행령 제42조의2에 따른 인정 대출 공제가 추가로 있을 수 있습니다. 이 계산기는 과세표준과 전월세만 반영합니다.</p>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>3. 재산등급별 점수 (시행령 [별표 4])</h2>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>등급</th><th>재산금액(만원)</th><th class="num">점수</th><th>등급</th><th>재산금액(만원)</th><th class="num">점수</th></tr></thead>
+        <tbody id="grade-table"></tbody>
+      </table>
+    </div>
+    <p class="fineprint">재산금액은 1억원 공제 후 금액입니다. 표의 경계값은 ‘이하’까지 해당 등급이고, 다음 등급은 그 금액을 초과할 때 시작합니다.</p>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>4. 건강보험 임의계속가입</h2>
+    <ul class="steps">
+      <li><b>자격</b> — 사용관계가 끝난 날 이전 18개월 동안 직장가입자였던 기간이 통산 1년(365일) 이상.</li>
+      <li><b>신청기한</b> — 지역가입자가 된 뒤 최초로 고지받은 지역보험료의 납부기한에서 2개월 이내. 기한을 넘기면 신청할 수 없습니다.</li>
+      <li><b>기간</b> — 퇴직 다음 날부터 최대 36개월.</li>
+      <li><b>보험료</b> — 최근 12개월 보수월액 평균 × 7.19%의 50%를 경감(보험료 경감 고시 제9조). 여기에 보수 외 소득 연 2,000만원 초과분의 1/12 × 7.19%가 더해집니다. 결과적으로 재직 때 본인부담과 같은 수준이 됩니다.</li>
+      <li><b>장점</b> — 직장가입자와 같은 기준으로 배우자·자녀를 피부양자로 등재할 수 있습니다.</li>
+    </ul>
+    <p class="fineprint">신청은 지사 방문, 팩스·우편, 고객센터(1577-1000), 홈페이지·The건강보험 앱에서 합니다. 첫 임의계속 보험료를 납부기한부터 2개월 안에 내지 않으면 자격이 소급 상실됩니다.</p>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>5. 국민연금 보험료</h2>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>연도</th><th class="num">보험료율</th><th>연도</th><th class="num">보험료율</th></tr></thead>
+        <tbody>
+          <tr><th>2026</th><td class="num">9.5%</td><th>2030</th><td class="num">11.5%</td></tr>
+          <tr><th>2027</th><td class="num">10.0%</td><th>2031</th><td class="num">12.0%</td></tr>
+          <tr><th>2028</th><td class="num">10.5%</td><th>2032</th><td class="num">12.5%</td></tr>
+          <tr><th>2029</th><td class="num">11.0%</td><th>2033 이후</th><td class="num">13.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>2025년 연금개혁으로 2026년부터 매년 0.5%p씩 올라 2033년 13%가 됩니다. 기준소득월액은 2026.7.1.~2027.6.30. 기준 41만원~659만원이고, 사업장가입자는 절반을 회사가 냅니다. 임의가입·임의계속가입·지역가입자는 전액 본인 부담입니다.</p>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>6. 국민연금 임의계속가입·추납</h2>
+    <ul class="steps">
+      <li><b>임의계속가입</b> — 60세에 자격이 끝난 뒤 65세 생일 전까지 신청. 가입기간이 부족하거나 더 받고 싶을 때. 기타임의계속가입자는 중위수 기준소득월액 101만 3,000원(2026.4.~2027.3.) 이상.</li>
+      <li><b>추납(추후납부)</b> — 실직·사업중단 등 납부예외 기간, 무소득배우자·기초수급자 등 적용제외 기간, 1988년 이후 군복무기간을 최대 119개월까지. 전액 일시 납부 또는 월 단위 60회 분할(분할 이자 별도).</li>
+      <li><b>추납보험료</b> — 신청일이 속한 달의 기준소득월액 × 납부기한이 속한 달의 보험료율 × 개월. 임의가입·임의계속가입 중이면 월 보험료 상한이 A값 × 보험료율입니다.</li>
+      <li><b>예상 연금액</b> — 기본연금액(연) = 1.29 × (A값 + B값) × (1 + 0.05 × 20년 초과 개월/12) × 지급률. 지급률은 10년 50%에서 1개월마다 5/12%씩 올라 20년 100%입니다.</li>
+    </ul>
+    <p class="fineprint">A값은 2026년 3,193,511원입니다. 화면의 예상 연금액은 2026년 이후 가입기간에 적용되는 비례상수 1.29(소득대체율 43%)를 모든 가입월에 적용한 추정치입니다. 2008~2025년 가입분의 상수(1.5 → 1.245)와 소득 재평가율, 수급 시점의 A값은 반영하지 않았습니다. 실제 금액은 공단의 연금 예상액 조회로 확인하세요.</p>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>7. 계산하지 않은 것</h2>
+    <ul class="steps">
+      <li>건강보험료 경감(노인·장애인·한부모 등), 지자체 지원, 한시적 감액</li>
+      <li>재산 공제 중 인정 대출 평가액, 분리과세 주택임대소득의 별도 처리</li>
+      <li>국민연금 출산·군복무 크레딧, 조기·연기 수령, 부양가족연금, 소득활동에 따른 감액</li>
+      <li>고용보험·산재보험, 퇴직금·실업급여(별도 도구 「퇴직·실업급여 계산소」에서 계산)</li>
+    </ul>
+    <p class="fineprint">이 도구는 참고용 시뮬레이션이며 행정·법률 자문이 아닙니다. 실제 고지서와 연금액은 국민건강보험공단(1577-1000), 국민연금공단(1355)에서 확인하세요.</p>
+    <p><a class="backlink" href="index.html#calc">← 계산기로 돌아가기</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in"><p class="footer-note">퇴직·이직 건보료·국민연금 비교 계산소 · 2026년 12월 기준</p></div>
+</footer>
+<script src="assets/js/calc.js?v=1"></script>
+<script>
+(function () {
+  var L = window.RetireInsurance;
+  var tbody = document.getElementById('grade-table');
+  if (!L || !tbody) { return; }
+  var rows = [];
+  var prev = 0;
+  for (var i = 0; i < L.PROPERTY_UPPER.length; i += 2) {
+    var a = range(i), b = i + 1 < L.PROPERTY_UPPER.length ? range(i + 1) : null;
+    rows.push('<tr><th>' + (i + 1) + '</th><td>' + a + '</td><td class="num">' + L.comma(L.PROPERTY_SCORE[i]) + '</td><th>' + (b ? (i + 2) : '') + '</th><td>' + (b || '') + '</td><td class="num">' + (b ? L.comma(L.PROPERTY_SCORE[i + 1]) : '') + '</td></tr>');
+  }
+  tbody.innerHTML = rows.join('');
+
+  function range(i) {
+    var upper = L.PROPERTY_UPPER[i];
+    var lower = i === 0 ? null : L.PROPERTY_UPPER[i - 1];
+    if (upper === Infinity) { return '778,124 초과'; }
+    var u = Math.round(upper).toLocaleString('en-US');
+    if (lower === null) { return u + ' 이하'; }
+    return Math.round(lower).toLocaleString('en-US') + ' 초과 ~ ' + u + ' 이하';
+  }
+})();
+</script>
+</body>
+</html>

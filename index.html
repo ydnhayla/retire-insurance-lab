@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (location.search.indexOf('errcheck=1') > -1) { window.__errs = []; window.addEventListener('error', function (e) { window.__errs.push(String(e.message)); }); window.addEventListener('unhandledrejection', function (e) { window.__errs.push(String(e.reason)); }); }</script>
+<title>퇴직·이직 건보료·국민연금 비교 계산소 | 퇴직 후 건강보험료·임의계속가입·추납 — Retire Insurance Lab</title>
+<meta name="description" content="퇴직 후 건강보험료가 얼마나 오르는지 직장가입자 본인부담·임의계속가입·지역가입자 세 가지로 비교합니다. 2026년 기준 건강보험료율 7.19%, 재산 기본공제 1억원, 자동차 보험료 폐지를 반영하고 국민연금 임의계속가입과 추납(최대 119개월)까지 계산합니다. 회원가입·광고 없이 무료.">
+<link rel="canonical" href="https://ydnhayla.github.io/retire-insurance-lab/">
+<meta name="theme-color" content="#a83f2c">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="퇴직·이직 건보료·국민연금 비교 계산소">
+<meta property="og:title" content="퇴직 후 건보료, 얼마나 오를까 — 임의계속가입 vs 지역가입자 3분 비교">
+<meta property="og:description" content="퇴직 전 보수와 퇴직 후 소득·재산을 넣으면 임의계속가입과 지역가입자 보험료를 나란히 계산하고, 36개월 차액과 국민연금 추납 효과까지 보여 줍니다. 2026년 기준.">
+<meta property="og:url" content="https://ydnhayla.github.io/retire-insurance-lab/">
+<meta property="og:image" content="https://ydnhayla.github.io/retire-insurance-lab/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ydnhayla.github.io/retire-insurance-lab/#app",
+      "name": "퇴직·이직 건보료·국민연금 비교 계산소",
+      "alternateName": "Retire Insurance Lab",
+      "url": "https://ydnhayla.github.io/retire-insurance-lab/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "퇴직 후 건강보험료를 직장가입자 본인부담·임의계속가입·지역가입자로 비교하고, 국민연금 임의계속가입과 추납(최대 119개월)의 보험료와 예상 연금 증가를 계산하는 무료 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": ["퇴직 후 건보료 3가지 비교", "건강보험 임의계속가입 36개월 차액", "지역가입자 소득·재산 60등급 계산", "국민연금 임의계속가입", "국민연금 추납 119개월", "결과 카드 PNG 저장"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ydnhayla.github.io/retire-insurance-lab/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "퇴직 후 건강보험료는 얼마나 오르나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "재직 중에는 보수월액의 7.19% 중 절반을 회사와 나눠 내고, 퇴직하면 지역가입자로 바뀌어 소득월액의 7.19%와 재산 부과점수 × 211.5원을 세대 단위로 냅니다. 소득·재산이 많을수록 오르고, 소득이 없어도 재산 점수와 최저보험료 20,160원은 붙습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "건강보험 임의계속가입은 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "퇴직 전 18개월 중 직장가입자였던 기간이 통산 1년 이상이면, 퇴직 다음 날부터 최대 36개월까지 재직 때 보수월액 평균으로 건강보험료를 낼 수 있습니다. 보수월액보험료의 50%를 경감받아 결과적으로 재직 때 본인부담과 같은 수준이 되고, 피부양자 등재도 그대로 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "임의계속가입 신청기한은 언제까지인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "지역가입자가 된 뒤 처음 고지받은 지역보험료의 납부기한에서 2개월이 지나기 전까지입니다. 보통 퇴직 3~4개월 뒤가 되고, 이 기한을 넘기면 임의계속가입을 할 수 없습니다. 첫 임의계속 보험료를 납부기한부터 2개월 안에 내지 않아도 자격이 취소됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "지역가입자 건강보험료는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "소득월액이 28만원을 넘으면 소득월액 × 7.19%, 28만원 이하면 최저보험료 20,160원에 재산 부과점수 × 211.5원을 더합니다. 재산은 재산세 과세표준과 전월세 평가액을 합쳐 1억원을 공제한 뒤 60등급 점수표에 넣고, 전월세는 (보증금 + 월세×40) × 30%로 평가합니다. 자동차 보험료는 2024년 2월부터 폐지됐습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "국민연금 임의계속가입과 추납은 어떻게 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "임의계속가입은 60세에 가입자 자격이 끝난 뒤 65세 전까지 계속 가입해 가입기간을 늘리는 제도로, 보험료를 전액 본인이 냅니다. 추납은 실직·사업중단으로 못 낸 과거 기간을 나중에 채우는 제도로 최대 119개월까지 한 번에 또는 60회까지 나눠 낼 수 있습니다. 둘 다 가입기간이 늘어 연금액이 올라갑니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 정보는 어디에 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 브라우저의 저장 공간(localStorage)에만 저장되고 서버로 전송되지 않습니다. 광고·추적 스크립트도 넣지 않았습니다. 초기화 버튼으로 언제든 지울 수 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">퇴직</span><span>퇴직·이직 건보료·국민연금 비교 계산소</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#calc" aria-current="page">계산기</a>
+      <a href="guide.html">계산 기준</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <p class="eyebrow"><span class="diamond" aria-hidden="true"></span>RETIRE INSURANCE LAB</p>
+    <h1>퇴직하면 건보료 <span class="accent">얼마나</span> 오를까<br>임의계속가입과 지역가입자, <span class="accent">숫자로</span> 비교</h1>
+    <p class="lead">재직 때 내던 건강보험료, 퇴직 뒤 <b>임의계속가입</b>으로 이어가는 금액, <b>지역가입자</b>로 바뀌었을 때의 금액을 한 화면에서 비교합니다. 2026년 기준 <b>재산 기본공제 1억원</b>과 <b>자동차 보험료 폐지</b>를 반영했고, 국민연금 <b>임의계속가입·추납</b>의 보험료와 예상 연금 증가까지 계산합니다.</p>
+    <div class="chips">
+      <span class="chip"><b>4</b> 가지 계산기</span>
+      <span class="chip"><b>7.19</b>% 2026 건강보험료율</span>
+      <span class="chip"><b>36</b>개월 임의계속가입</span>
+      <span class="chip"><b>119</b>개월 추납 한도</span>
+      <span class="chip"><b>0</b>원 · 회원가입 없음</span>
+    </div>
+    <p class="disclaimer"><strong>참고용 시뮬레이션입니다.</strong> 실제 보험료는 국민건강보험공단이 세대 단위 소득·재산 자료로 산정하며, 경감·감면과 소득 변동에 따라 달라집니다. 국민연금 예상액은 2026년 이후 가입기간에 적용되는 비례상수 1.29로 계산한 추정치로, 실제 수령액은 가입 연도별 상수·재평가율·A값에 따라 달라집니다. 이 도구는 행정·법률 자문이 아닙니다.</p>
+  </section>
+
+  <section class="wrap calc" id="calc">
+    <div class="tabs" role="tablist" aria-label="계산기 선택">
+      <button class="tab is-on" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" data-tab="1">
+        <span class="tab__no">①</span><span class="tab__name">퇴직 후 건보료</span><span class="tab__sub">3가지 비교</span>
+      </button>
+      <button class="tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-tab="2" tabindex="-1">
+        <span class="tab__no">②</span><span class="tab__name">지역가입자</span><span class="tab__sub">소득·재산 60등급</span>
+      </button>
+      <button class="tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-tab="3" tabindex="-1">
+        <span class="tab__no">③</span><span class="tab__name">연금 임의계속</span><span class="tab__sub">60~65세</span>
+      </button>
+      <button class="tab" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" data-tab="4" tabindex="-1">
+        <span class="tab__no">④</span><span class="tab__name">연금 추납</span><span class="tab__sub">최대 119개월</span>
+      </button>
+    </div>
+
+    <!-- ================= ① 퇴직 후 건보료 비교 ================= -->
+    <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+      <div class="calc-grid">
+        <form class="card" id="form-1" novalidate>
+          <h2>퇴직 전 보수와 퇴직 후 소득·재산을 넣어 주세요</h2>
+          <p class="hint">임의계속가입은 퇴직 전 보수로, 지역가입자는 퇴직 후 소득·재산으로 정해집니다. 두 금액을 같은 조건에서 나란히 계산합니다.</p>
+
+          <h3><span class="step-no">1</span>퇴직 전 직장</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f1-pay">최근 12개월 평균 보수월액 <span class="tag">세전 월급</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f1-pay" inputmode="numeric" placeholder="예: 3,500,000"><span class="unit">원</span></div>
+              <span class="sub">퇴직정산으로 확정된 보수월액의 평균. 급여명세서의 건강보험료 본인부담액 × 2 ÷ 7.19%로도 확인할 수 있습니다.</span>
+            </div>
+            <div class="field">
+              <label for="f1-retire">퇴직일</label>
+              <input type="date" id="f1-retire">
+              <span class="sub">임의계속가입 신청기한을 계산합니다.</span>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f1-months18">퇴직 전 18개월 중 직장가입 기간</label>
+              <select id="f1-months18">
+                <option value="18" selected>1년(12개월) 이상 — 자격 충족</option>
+                <option value="12">12개월 이상 18개월 미만 — 충족</option>
+                <option value="6">1년 미만 — 임의계속가입 불가</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f1-extra">퇴직 후 보수 외 소득 <span class="tag">연</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f1-extra" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+              <span class="sub">연 2,000만원을 넘는 부분만 임의계속가입 보험료에 붙습니다.</span>
+            </div>
+          </div>
+
+          <h3><span class="step-no">2</span>퇴직 후 소득 <span class="tag">지역가입자 기준</span></h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f1-business">사업·기타소득 <span class="tag">연 100% 반영</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f1-business" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="f1-wage">근로·연금소득 <span class="tag">연 50% 반영</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f1-wage" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+            </div>
+          </div>
+
+          <h3><span class="step-no">3</span>재산 <span class="tag">세대 합산</span></h3>
+          <div class="field">
+            <label for="f1-property">재산세 과세표준 <span class="tag">주택·건물·토지</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f1-property" inputmode="numeric" placeholder="예: 180,000,000"><span class="unit">원</span></div>
+            <span class="sub">시세가 아니라 재산세 고지서의 과세표준입니다. 1억원을 공제한 금액으로 점수를 냅니다.</span>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f1-deposit">전월세 보증금</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f1-deposit" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="f1-rent">월세</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f1-rent" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+              <span class="sub">(보증금 + 월세×40) × 30%로 평가합니다.</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-1">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-1">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-1">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r1" aria-live="polite">
+            <div class="res-head"><p class="res-label">퇴직 후 월 보험료 비교</p><span class="res-tag" id="r1-tag">대기 중</span></div>
+            <p class="res-big" id="r1-big" style="font-size:26px;color:var(--ink-2)">평균 보수월액을 넣어 주세요</p>
+            <p class="res-sub" id="r1-sub"></p>
+            <div class="bar-compare" id="r1-bars" hidden></div>
+            <div class="kv" id="r1-kv"></div>
+            <ul class="advice" id="r1-notes"></ul>
+            <details class="bd" id="r1-detail-wrap" hidden>
+              <summary>계산 과정 펼치기</summary>
+              <div class="table-wrap">
+                <table class="tbl" id="r1-detail"><tbody></tbody></table>
+              </div>
+            </details>
+            <div class="card-actions" id="r1-actions" hidden>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-1">결과 복사</button>
+              <button class="btn btn-primary btn-sm" type="button" id="card-1">요약 카드 PNG</button>
+            </div>
+            <canvas id="canvas-1" width="1080" height="1350" aria-hidden="true" style="display:none"></canvas>
+          </div>
+          <p class="fineprint">임의계속가입은 36개월까지만 유지됩니다. 36개월이 지나면 지역가입자로 바뀌므로, 그 뒤의 보험료는 오른쪽 지역가입자 금액과 같아집니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ② 지역가입자 ================= -->
+    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
+      <div class="calc-grid">
+        <form class="card" id="form-2" novalidate>
+          <h2>지역가입자 보험료를 뜯어봅니다</h2>
+          <p class="hint">소득분과 재산분을 따로 계산해 어디서 금액이 나오는지 보여 줍니다. 소득은 세대 합산, 재산은 1억원 공제 후 60등급 점수로 바뀝니다.</p>
+
+          <h3><span class="step-no">1</span>소득 <span class="tag">연, 세대 합산</span></h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f2-business">사업·기타소득 <span class="tag">100%</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-business" inputmode="numeric" placeholder="예: 30,000,000"><span class="unit">원</span></div>
+              <span class="sub">사업·이자·배당·기타소득금액</span>
+            </div>
+            <div class="field">
+              <label for="f2-wage">근로소득 <span class="tag">50%</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-wage" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f2-pension">연금소득 <span class="tag">50%</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f2-pension" inputmode="numeric" placeholder="예: 0"><span class="unit">원</span></div>
+            <span class="sub">국민연금·공적연금 수령액. 50%만 반영됩니다.</span>
+          </div>
+
+          <h3><span class="step-no">2</span>재산</h3>
+          <div class="field">
+            <label for="f2-property">재산세 과세표준</label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f2-property" inputmode="numeric" placeholder="예: 300,000,000"><span class="unit">원</span></div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f2-deposit">전월세 보증금</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-deposit" inputmode="numeric" placeholder="예: 100,000,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="f2-rent">월세</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-rent" inputmode="numeric" placeholder="예: 500,000"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="check" for="f2-rural">
+              <input type="checkbox" id="f2-rural">
+              <span><b>농어촌 지역가입자</b> — 건강보험료 22% 경감</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-2">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-2">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-2">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r2" aria-live="polite">
+            <div class="res-head"><p class="res-label">지역가입자 월 보험료</p><span class="res-tag" id="r2-tag">대기 중</span></div>
+            <p class="res-big" id="r2-big" style="font-size:26px;color:var(--ink-2)">소득과 재산을 넣으면 계산됩니다</p>
+            <p class="res-sub" id="r2-sub"></p>
+            <div class="kv" id="r2-kv"></div>
+            <div class="table-wrap" id="r2-table-wrap" hidden>
+              <table class="tbl" id="r2-table"><thead></thead><tbody></tbody></table>
+            </div>
+            <ul class="advice" id="r2-notes"></ul>
+            <div class="card-actions" id="r2-actions" hidden>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-2">결과 복사</button>
+              <button class="btn btn-primary btn-sm" type="button" id="card-2">요약 카드 PNG</button>
+            </div>
+            <canvas id="canvas-2" width="1080" height="1350" aria-hidden="true" style="display:none"></canvas>
+          </div>
+          <p class="fineprint">소득월액 28만원 이하 세대는 최저보험료 20,160원에 재산분이 더해집니다. 보험료는 월 상한 4,591,740원, 하한 20,160원 안에서 정해집니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ③ 국민연금 임의계속가입 ================= -->
+    <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
+      <div class="calc-grid">
+        <form class="card" id="form-3" novalidate>
+          <h2>60세 이후, 연금을 더 채울까</h2>
+          <p class="hint">임의계속가입은 60세에 자격이 끝난 뒤 65세 전까지 이어 가는 제도입니다. 보험료는 전액 본인이 내고, 그만큼 가입기간과 연금액이 늘어납니다.</p>
+
+          <h3><span class="step-no">1</span>가입 조건</h3>
+          <div class="field">
+            <label class="check" for="f3-noincome">
+              <input type="checkbox" id="f3-noincome">
+              <span><b>소득이 없음</b> — 기타임의계속가입자로 중위수 101만 3,000원 이상으로 가입</span>
+            </label>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f3-base">기준소득월액</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f3-base" inputmode="numeric" placeholder="예: 2,000,000"><span class="unit">원</span></div>
+              <span class="sub">2026.7~2027.6 기준 41만원~659만원. 소득이 없으면 101만 3,000원 이상입니다.</span>
+            </div>
+            <div class="field">
+              <label for="f3-months">가입 개월</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f3-months" inputmode="numeric" placeholder="예: 60" maxlength="2"><span class="unit">개월</span></div>
+              <span class="sub">60세부터 65세까지 최대 60개월</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f3-start">가입 시작 연도</label>
+            <select id="f3-start">
+              <option value="2026" selected>2026년</option>
+              <option value="2027">2027년</option>
+              <option value="2028">2028년</option>
+              <option value="2029">2029년</option>
+              <option value="2030">2030년</option>
+              <option value="2031">2031년</option>
+              <option value="2032">2032년</option>
+            </select>
+            <span class="sub">보험료율이 2026년 9.5%에서 2033년 13%까지 매년 0.5%p 오릅니다.</span>
+          </div>
+
+          <h3><span class="step-no">2</span>지금까지 가입기간</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f3-prior-y">가입 년</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f3-prior-y" inputmode="numeric" placeholder="예: 10" maxlength="2"><span class="unit">년</span></div>
+            </div>
+            <div class="field">
+              <label for="f3-prior-m">가입 월</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f3-prior-m" inputmode="numeric" placeholder="예: 0" maxlength="2"><span class="unit">개월</span></div>
+              <span class="sub">노령연금은 10년(120개월)부터 나옵니다.</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-3">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-3">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-3">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r3" aria-live="polite">
+            <div class="res-head"><p class="res-label">월 연금보험료 (전액 본인)</p><span class="res-tag" id="r3-tag">대기 중</span></div>
+            <p class="res-big" id="r3-big" style="font-size:26px;color:var(--ink-2)">기준소득월액을 넣어 주세요</p>
+            <p class="res-sub" id="r3-sub"></p>
+            <div class="kv" id="r3-kv"></div>
+            <div class="table-wrap" id="r3-table-wrap" hidden>
+              <table class="tbl" id="r3-table"><thead></thead><tbody></tbody></table>
+            </div>
+            <ul class="advice" id="r3-notes"></ul>
+            <div class="card-actions" id="r3-actions" hidden>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-3">결과 복사</button>
+              <button class="btn btn-primary btn-sm" type="button" id="card-3">요약 카드 PNG</button>
+            </div>
+            <canvas id="canvas-3" width="1080" height="1350" aria-hidden="true" style="display:none"></canvas>
+          </div>
+          <p class="fineprint">임의계속가입자는 사업장가입자와 달리 보험료 전액을 본인이 냅니다. 6개월 이상 연속 미납하면 직권으로 자격이 상실됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ④ 국민연금 추납 ================= -->
+    <section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden>
+      <div class="calc-grid">
+        <form class="card" id="form-4" novalidate>
+          <h2>못 낸 기간, 지금 채울 수 있습니다</h2>
+          <p class="hint">추납(추후납부)은 실직·사업중단으로 보험료를 못 낸 기간을 최대 119개월까지 채우는 제도입니다. 신청한 달의 기준소득월액과 보험료율로 계산합니다.</p>
+
+          <h3><span class="step-no">1</span>추납 조건</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f4-base">기준소득월액</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f4-base" inputmode="numeric" placeholder="예: 3,000,000"><span class="unit">원</span></div>
+              <span class="sub">신청일이 속한 달의 기준소득월액</span>
+            </div>
+            <div class="field">
+              <label for="f4-months">추납 개월</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f4-months" inputmode="numeric" placeholder="예: 24" maxlength="3"><span class="unit">개월</span></div>
+              <span class="sub">최대 119개월(10년 미만)</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="check" for="f4-voluntary">
+              <input type="checkbox" id="f4-voluntary" checked>
+              <span><b>임의가입·임의계속가입 중</b> — 월 추납보험료 상한이 A값(319만 3,511원) 기준으로 적용됩니다</span>
+            </label>
+          </div>
+          <div class="field">
+            <label class="check" for="f4-split">
+              <input type="checkbox" id="f4-split">
+              <span><b>60회 분할 납부</b> — 한 번에 내기 어려울 때 (분할 이자 별도)</span>
+            </label>
+          </div>
+
+          <h3><span class="step-no">2</span>지금까지 가입기간</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f4-prior-y">가입 년</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f4-prior-y" inputmode="numeric" placeholder="예: 8" maxlength="2"><span class="unit">년</span></div>
+            </div>
+            <div class="field">
+              <label for="f4-prior-m">가입 월</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f4-prior-m" inputmode="numeric" placeholder="예: 0" maxlength="2"><span class="unit">개월</span></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-4">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-4">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-4">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r4" aria-live="polite">
+            <div class="res-head"><p class="res-label">추납보험료</p><span class="res-tag" id="r4-tag">대기 중</span></div>
+            <p class="res-big" id="r4-big" style="font-size:26px;color:var(--ink-2)">기준소득월액과 개월을 넣어 주세요</p>
+            <p class="res-sub" id="r4-sub"></p>
+            <div class="kv" id="r4-kv"></div>
+            <ul class="advice" id="r4-notes"></ul>
+            <div class="card-actions" id="r4-actions" hidden>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-4">결과 복사</button>
+              <button class="btn btn-primary btn-sm" type="button" id="card-4">요약 카드 PNG</button>
+            </div>
+            <canvas id="canvas-4" width="1080" height="1350" aria-hidden="true" style="display:none"></canvas>
+          </div>
+          <p class="fineprint">추납은 가입자 자격이 유지되는 동안에만 신청할 수 있습니다. 납부기한 이후에는 가산이자가 붙고, 분할 납부에도 이자가 붙습니다.</p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="wrap section" id="structure">
+    <h2 class="sect-title">퇴직 뒤 보험료, 이 순서로 정해집니다</h2>
+    <div class="flow">
+      <div class="flow-step"><span>1</span><b>퇴직</b><p>직장가입자 자격 상실, 다음 날 지역가입자로</p></div>
+      <div class="flow-step"><span>2</span><b>임의계속가입</b><p>18개월 중 12개월 이상이면 36개월까지 신청 가능</p></div>
+      <div class="flow-step"><span>3</span><b>건보료</b><p>재직 본인부담 수준 vs 지역 소득·재산 보험료</p></div>
+      <div class="flow-step"><span>4</span><b>국민연금</b><p>임의계속가입 60~65세, 추납 119개월</p></div>
+      <div class="flow-step"><span>5</span><b>신청기한</b><p>최초 지역보험료 고지 납부기한 + 2개월</p></div>
+    </div>
+    <p class="lead" style="margin-top:18px"><a href="guide.html">보험료율·재산등급표·연금 산식 전체 보기 →</a></p>
+  </section>
+
+  <section class="wrap section" id="faq">
+    <h2 class="sect-title">자주 묻는 질문</h2>
+    <div class="faq">
+    <details class="qa"><summary>퇴직 후 건강보험료는 얼마나 오르나요?</summary><div class="a"><p>재직 중에는 보수월액의 7.19% 중 절반을 회사와 나눠 내고, 퇴직하면 지역가입자로 바뀌어 소득월액의 7.19%와 재산 부과점수 × 211.5원을 세대 단위로 냅니다. 소득·재산이 많을수록 오르고, 소득이 없어도 재산 점수와 최저보험료 20,160원은 붙습니다.</p></div></details>
+    <details class="qa"><summary>임의계속가입과 지역가입자, 언제 유리한가요?</summary><div class="a"><p>퇴직 전 보수가 낮고 퇴직 후 소득·재산이 많을수록 임의계속가입이 유리합니다. 반대로 퇴직 전 보수가 높고 퇴직 후 소득·재산이 적으면 지역가입자가 쌀 수 있습니다. 이 계산기에서 두 금액을 같은 조건으로 비교해 보세요.</p></div></details>
+    <details class="qa"><summary>임의계속가입 신청기한은 언제까지인가요?</summary><div class="a"><p>지역가입자가 된 뒤 처음 고지받은 지역보험료의 납부기한에서 2개월이 지나기 전까지입니다. 보통 퇴직 3~4개월 뒤가 되고, 이 기한을 넘기면 임의계속가입을 할 수 없습니다. 첫 임의계속 보험료를 납부기한부터 2개월 안에 내지 않아도 자격이 취소됩니다.</p></div></details>
+    <details class="qa"><summary>지역가입자 건강보험료는 어떻게 계산하나요?</summary><div class="a"><p>소득월액이 28만원을 넘으면 소득월액 × 7.19%, 28만원 이하면 최저보험료 20,160원에 재산 부과점수 × 211.5원을 더합니다. 재산은 재산세 과세표준과 전월세 평가액을 합쳐 1억원을 공제한 뒤 60등급 점수표에 넣고, 전월세는 (보증금 + 월세×40) × 30%로 평가합니다. 자동차 보험료는 2024년 2월부터 폐지됐습니다.</p></div></details>
+    <details class="qa"><summary>국민연금 임의계속가입과 추납은 어떻게 다른가요?</summary><div class="a"><p>임의계속가입은 60세에 가입자 자격이 끝난 뒤 65세 전까지 계속 가입해 가입기간을 늘리는 제도로, 보험료를 전액 본인이 냅니다. 추납은 실직·사업중단으로 못 낸 과거 기간을 나중에 채우는 제도로 최대 119개월까지 한 번에 또는 60회까지 나눠 낼 수 있습니다. 둘 다 가입기간이 늘어 연금액이 올라갑니다.</p></div></details>
+    <details class="qa"><summary>국민연금 예상액은 왜 실제와 다를 수 있나요?</summary><div class="a"><p>이 계산기는 2026년 이후 가입기간에 적용되는 비례상수 1.29(소득대체율 43%)와 2026년 A값 319만 3,511원을 씁니다. 실제 연금액은 가입 연도별 비례상수(2008~2025년 1.5→1.245), 소득 재평가율, 수급 개시 시점의 A값에 따라 달라집니다. 그래서 증가분을 가늠하는 참고값으로 보세요.</p></div></details>
+    <details class="qa"><summary>입력한 정보는 어디에 저장되나요?</summary><div class="a"><p>이 브라우저의 저장 공간에만 저장되고 서버로 전송되지 않습니다. 광고·추적 스크립트도 넣지 않았습니다. 초기화 버튼으로 언제든 지울 수 있습니다.</p></div></details>
+    </div>
+  </section>
+
+  <section class="rv-verse" aria-labelledby="verse-title">
+    <div class="rv-verse__card">
+      <p class="rv-verse__eyebrow"><i aria-hidden="true"></i>리차드 실무 &amp; K-헤리티지 유니버스</p>
+      <h2 class="rv-verse__title" id="verse-title">함께 쓰는 무료 도구 13종</h2>
+      <p class="rv-verse__desc">회사와 집안에서 바로 쓰는 무료 도구 13종을 직접 만들었습니다. 서버로 보내는 값 없이 브라우저 안에서만 동작하고, 광고·추적 스크립트를 넣지 않았습니다.</p>
+      <ul class="rv-verse__grid">
+        <li><a href="https://ydnhayla.github.io/paycheck-lab/" rel="noopener noreferrer" target="_blank"><strong><span>월급계산소</span></strong><span>실수령액·퇴직금·연차 계산</span></a></li>
+        <li><a href="https://ydnhayla.github.io/cancel-guide/" rel="noopener noreferrer" target="_blank"><strong><span>해지바로</span></strong><span>구독 15종 공식 해지 링크</span></a></li>
+        <li><a href="https://ydnhayla.github.io/polite-no/" rel="noopener noreferrer" target="_blank"><strong><span>거절의 품격</span></strong><span>상황별 정중한 거절 멘트</span></a></li>
+        <li><a href="https://ydnhayla.github.io/pw-studio/" rel="noopener noreferrer" target="_blank"><strong><span>비밀번호 스튜디오</span></strong><span>사이트 규칙에 맞는 비밀번호</span></a></li>
+        <li><a href="https://ydnhayla.github.io/naming-rule/" rel="noopener noreferrer" target="_blank"><strong><span>파일명 규칙소</span></strong><span>팀 표준 파일명·폴더 규칙</span></a></li>
+        <li><a href="https://ydnhayla.github.io/dday-keeper/" rel="noopener noreferrer" target="_blank"><strong><span>만료일 지킴이</span></strong><span>기프티콘·쿠폰 D-Day 관리</span></a></li>
+        <li><a href="https://ydnhayla.github.io/exit-benefit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>퇴직·실업급여 계산소</span></strong><span>퇴직금·실업급여·연차수당</span></a></li>
+        <li><a href="https://ydnhayla.github.io/year-end-tax-lab/" rel="noopener noreferrer" target="_blank"><strong><span>연말정산 미리계산소</span></strong><span>환급액·공제 한도·12월 절세</span></a></li>
+        <li><a href="https://ydnhayla.github.io/sub-audit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>고정비·구독 누수 진단소</span></strong><span>새는 구독료 진단·해지 절약</span></a></li>
+        <li><a href="https://ydnhayla.github.io/loan-jeonse-lab/" rel="noopener noreferrer" target="_blank"><strong><span>전월세·대출 갈아타기 계산소</span></strong><span>전세 vs 월세·갈아타기 손익</span></a></li>
+        <li><a href="https://ydnhayla.github.io/freelance-tax-lab/" rel="noopener noreferrer" target="_blank"><strong><span>N잡·프리랜서 종소세 계산소</span></strong><span>3.3% 환급·부업 합산·건보료</span></a></li>
+        <li><a href="https://ydnhayla.github.io/housing-loan-lab/" rel="noopener noreferrer" target="_blank"><strong><span>청약 가점 & 주담대 한도 계산소</span></strong><span>84점 가점·스트레스 DSR 한도</span></a></li>
+        <li><a href="https://ydnhayla.github.io/retire-insurance-lab/" rel="noopener noreferrer" target="_blank"><strong><span>퇴직·이직 건보료·국민연금 비교 계산소</span><em class="rv-verse__now">여기</em></strong><span>임의계속가입·지역가입자·추납</span></a></li>
+      </ul>
+      <p class="rv-verse__more"><a href="https://richard-automation.blogspot.com/" rel="noopener noreferrer" target="_blank">리차드의 업무 자동화 실전 노트</a> · <a href="https://ydnhayla.gumroad.com/" rel="noopener noreferrer" target="_blank">Gumroad 자료실</a> · <a href="https://ydnhayla.itch.io/" rel="noopener noreferrer" target="_blank">itch.io 게임·에셋</a></p>
+      <p class="rv-verse__note">모든 도구는 무료이며 회원가입이 없습니다. 입력값은 브라우저에서만 계산되고 어디에도 저장·전송되지 않습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <p class="footer-note"><strong>퇴직·이직 건보료·국민연금 비교 계산소</strong> · 2026년 12월 기준의 참고용 시뮬레이션입니다. 행정·법률 자문이 아니며 실제 고지서·연금액과 다를 수 있습니다.</p>
+      <p class="footer-note">근거: 국민건강보험법 제69·72·110조와 시행령 제42·44·77조 [별표 4], 월별 보험료액 상한·하한 고시(제2025-222호), 보험료 경감 고시(제2025-221호) 제9조, 2026년도 보험료율 안내, 보건복지부 지역가입자 재산·자동차 보험료 개선방안(2024.1.5.), 국민연금법 제13·51·63·92조, 2026년 국민연금 100문 100답.</p>
+    </div>
+    <nav class="footer-links" aria-label="바닥글 메뉴">
+      <a href="guide.html">계산 기준</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+      <a href="https://richard-automation.blogspot.com/" rel="noopener" target="_blank">블로그</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/calc.js?v=1"></script>
+<script src="assets/js/app.js?v=1"></script>
+</body>
+</html>
